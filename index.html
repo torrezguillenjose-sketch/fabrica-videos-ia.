@@ -1,138 +1,55 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
 <title>Fábrica de Videos IA</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#f4f6ff;font-family:Arial,sans-serif}
-header{padding:28px 18px;background:linear-gradient(120deg,#182b52,#542d80)}
-header h1{margin:0;font-size:27px}
-header p{color:#d4d9ef}
-main{max-width:950px;margin:auto;padding:20px}
-.card{background:#151d32;border:1px solid #293653;border-radius:15px;padding:18px;margin:15px 0}
-h2{font-size:19px;margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.tool{background:#202b45;padding:15px;border-radius:12px}
-.tool p{color:#b9c4dd;font-size:13px}
-a,button{display:inline-block;background:#7655e8;color:white;text-decoration:none;border:0;border-radius:8px;padding:11px 14px;font-weight:bold;cursor:pointer}
-input,select,textarea{width:100%;padding:13px;margin:8px 0 14px;background:#0d1528;border:1px solid #3b4b6b;border-radius:8px;color:white}
-textarea{min-height:110px}
-.step{padding:12px;margin:8px 0;background:#202b45;border-radius:9px}
-.small{color:#aebbd5;font-size:13px}
-button:hover,a:hover{opacity:.85}
+:root{--bg:#0b1020;--panel:#151d32;--panel2:#1c2944;--line:#293957;--text:#edf2ff;--muted:#aab7d1;--blue:#568cff;--purple:#9b68ed;--green:#45c69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#25204a 0,transparent 32%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px max(18px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:#10182bdc;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.4px;font-size:19px}.brand span{color:#a98aff}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.pill{border:1px solid #39527a;background:#172746;color:#cfe0ff;border-radius:99px;padding:7px 11px;font-size:12px}
+main{max-width:1180px;margin:26px auto;padding:0 18px 50px}.hero{background:linear-gradient(120deg,#182e55,#38265f);border:1px solid #43517b;border-radius:20px;padding:25px;margin-bottom:20px}.hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px)}.hero p{margin:0;color:#d2dcf2;max-width:700px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}.stat,.panel{background:linear-gradient(160deg,#17223a,#121b2e);border:1px solid var(--line);border-radius:16px;padding:17px}.stat b{display:block;font-size:25px;margin-top:5px}.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:220px 1fr;gap:17px}.nav{display:flex;flex-direction:column;gap:7px}.nav button,.action,button{font:inherit;cursor:pointer}.nav button{background:transparent;border:1px solid transparent;color:var(--muted);text-align:left;padding:12px;border-radius:10px}.nav button.active,.nav button:hover{background:#1b2b49;color:white;border-color:#344b70}
+h2{font-size:19px;margin:0 0 14px}.section{display:none}.section.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.tile{background:#192640;border:1px solid #304363;border-radius:13px;padding:15px}.tile h3{margin:0 0 6px;font-size:16px}.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+label{display:block;font-size:13px;color:#cbd7ed;margin:12px 0 6px}input,select,textarea{width:100%;background:#0e1729;color:white;border:1px solid #344663;border-radius:9px;padding:11px;font:inherit}textarea{min-height:85px;resize:vertical}
+button.primary{background:linear-gradient(100deg,var(--blue),var(--purple));border:0;color:white;font-weight:700;padding:11px 15px;border-radius:10px;margin-top:13px}button.secondary{background:#223453;color:#eaf1ff;border:1px solid #405779;padding:9px 12px;border-radius:9px}button.danger{background:#432638;color:#ffdce8;border:1px solid #75435b;padding:7px 10px;border-radius:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#192640;border:1px solid #304363;border-radius:11px;padding:12px;margin:9px 0}.item strong{display:block}.item small{color:var(--muted)}.notice{padding:12px;border:1px solid #6b5833;background:#302817;color:#f6dfaa;border-radius:11px;font-size:13px;line-height:1.45;margin:12px 0}.ok{color:#8ce5c4}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #40516d;border-radius:12px}
+footer{color:#8392ad;text-align:center;font-size:12px;margin-top:24px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr 1fr}.hero{padding:20px}}
 </style>
 </head>
 <body>
-<header>
-<h1>🎬 FÁBRICA DE VIDEOS IA</h1>
-<p>Tu centro de producción y organización de videos.</p>
-</header>
+<header><div><div class="brand">🎬 FÁBRICA DE <span>VIDEOS IA</span></div><div class="sub">Centro de producción y administración de canales</div></div><span class="pill">PROTOTIPO · MODO LOCAL</span></header>
 <main>
-
-<section class="card">
-<h2>🚀 Panel de producción</h2>
-<p>Organizá tus ideas, prepará guiones y coordiná tus herramientas.</p>
-<p class="small">Primera versión: trabajo manual asistido. Las conexiones automáticas se configurarán posteriormente.</p>
-</section>
-
-<section class="card">
-<h2>🧰 Nuestras herramientas</h2>
-<div class="grid">
-<div class="tool">
-<h3>ChatGPT</h3>
-<p>Investigación y creación de guiones.</p>
-<a href="https://chatgpt.com/" target="_blank">Abrir ChatGPT</a>
-</div>
-<div class="tool">
-<h3>Claude</h3>
-<p>Revisión y mejora de guiones.</p>
-<a href="https://claude.ai/" target="_blank">Abrir Claude</a>
-</div>
-<div class="tool">
-<h3>ElevenLabs</h3>
-<p>Generación de voces artificiales.</p>
-<a href="https://elevenlabs.io/" target="_blank">Abrir ElevenLabs</a>
-</div>
-<div class="tool">
-<h3>CapCut</h3>
-<p>Edición y montaje de videos.</p>
-<a href="https://www.capcut.com/" target="_blank">Abrir CapCut</a>
-</div>
-<div class="tool">
-<h3>Zvoice</h3>
-<p>Herramienta de voz pendiente de identificar.</p>
-</div>
-<div class="tool">
-<h3>YouTube Studio</h3>
-<p>Administración y publicación de canales.</p>
-<a href="https://studio.youtube.com/" target="_blank">Abrir YouTube</a>
-</div>
-</div>
-</section>
-
-<section class="card">
-<h2>📝 Crear nuevo proyecto</h2>
-<label>Canal</label>
-<select id="canal">
-<option>Historia y misterios</option>
-<option>Dinero, riqueza y negocios</option>
-</select>
-<label>Tema del video</label>
-<input id="tema" placeholder="Escribí el tema de tu video">
-<label>Formato</label>
-<select id="formato">
-<option>Short</option>
-<option>Video largo</option>
-<option>Ambos formatos</option>
-</select>
-<label>Estilo</label>
-<select id="estilo">
-<option>Animado</option>
-<option>Documental</option>
-<option>Narrativo</option>
-</select>
-<button onclick="crear()">Preparar proyecto</button>
-<div id="resultado"></div>
-</section>
-
-<section class="card">
-<h2>⚙️ Nuestro proceso de producción</h2>
-<div class="step">1. ChatGPT: investigar y escribir el guion.</div>
-<div class="step">2. Claude: revisar y mejorar el guion.</div>
-<div class="step">3. ElevenLabs: preparar la narración.</div>
-<div class="step">4. CapCut: editar y montar el video.</div>
-<div class="step">5. Usuario: revisar y aprobar.</div>
-<div class="step">6. YouTube: publicar después de la aprobación.</div>
-</section>
-
-<section class="card">
-<h2>🔒 Control de publicación</h2>
-<p>Todos los videos requieren aprobación manual antes de publicarse.</p>
-<p class="small">No hay publicación automática ni conexiones API configuradas todavía.</p>
-</section>
-
-<footer class="small">Fábrica de Videos IA · Versión inicial 1.0</footer>
+<section class="hero"><h1>Tu estudio de contenido, en un solo lugar.</h1><p>Organizá canales, prepará proyectos y controlá el flujo de producción. Esta primera base funciona localmente en tu navegador; las conexiones reales y la publicación requieren configurar un backend seguro.</p></section>
+<div class="stats"><div class="stat"><span class="muted">Canales</span><b id="countChannels">0</b></div><div class="stat"><span class="muted">Proyectos</span><b id="countProjects">0</b></div><div class="stat"><span class="muted">Pendientes de aprobación</span><b id="countReview">0</b></div></div>
+<div class="layout">
+<nav class="nav">
+<button class="active" data-tab="inicio">⌂ Inicio</button><button data-tab="canales">▣ Mis canales</button><button data-tab="proyectos">▤ Proyectos</button><button data-tab="crear">＋ Crear proyecto</button><button data-tab="cuentas">↗ Conectar mis cuentas</button><button data-tab="ajustes">⚙ Ajustes</button>
+</nav>
+<div>
+<section class="section active" id="inicio"><div class="panel"><h2>Panel de control</h2><p class="muted">Desde aquí vas a administrar tus canales y el avance de cada video.</p><div class="grid"><div class="tile"><h3>1. Planificación</h3><p>Elegí una temática, definí el público y prepará la idea del video.</p></div><div class="tile"><h3>2. Producción</h3><p>Organizá guion, escenas, narración y edición en un flujo de trabajo.</p></div><div class="tile"><h3>3. Revisión</h3><p>Todo contenido queda pendiente de tu aprobación antes de publicar.</p></div></div></div></section>
+<section class="section" id="canales"><div class="panel"><div class="row"><h2>Mis canales</h2><button class="secondary" onclick="showTab('crearCanal')">＋ Nuevo canal</button></div><div id="channelList" class="empty">Todavía no agregaste canales.</div></div></section>
+<section class="section" id="crearCanal"><div class="panel"><h2>Crear canal</h2><label>Nombre del canal</label><input id="channelName" placeholder="Ej. Historias sorprendentes"><label>Temática o categoría</label><input id="channelTopic" placeholder="Historia, tecnología, belleza, negocios..."><label>Descripción (opcional)</label><textarea id="channelDesc" placeholder="¿De qué tratará este canal?"></textarea><button class="primary" onclick="addChannel()">Guardar canal</button></div></section>
+<section class="section" id="proyectos"><div class="panel"><div class="row"><h2>Proyectos</h2><button class="secondary" onclick="showTab('crear')">＋ Nuevo proyecto</button></div><div id="projectList" class="empty">Todavía no hay proyectos.</div></div></section>
+<section class="section" id="crear"><div class="panel"><h2>Preparar proyecto</h2><label>Canal</label><select id="projectChannel"><option value="">Seleccioná un canal</option></select><label>Tema del video</label><input id="projectTopic" placeholder="Escribí el tema del video"><label>Formato</label><select id="projectFormat"><option>Ambos</option><option>Short</option><option>Video largo</option></select><label>Estilo</label><select id="projectStyle"><option>Animado</option><option>Documental</option><option>Narrativo</option></select><button class="primary" onclick="addProject()">Preparar proyecto</button><div id="projectMessage" class="muted"></div></div></section>
+<section class="section" id="cuentas"><div class="panel"><h2>Conectar mis cuentas</h2><div class="notice">Estas tarjetas son el espacio de integración. No solicitan contraseñas ni guardan credenciales. Para activar conexiones reales se necesita configurar un servidor, OAuth y las APIs oficiales de cada proveedor.</div><div class="grid"><div class="tile"><h3>YouTube / Studio</h3><p>Conexión oficial de Google para canales, analíticas y publicación aprobada.</p><p class="muted">Estado: <b>Pendiente de OAuth</b></p></div><div class="tile"><h3>ChatGPT</h3><p>Asistencia para estrategia, investigación y guiones.</p><p class="muted">Estado: <b>Pendiente de API</b></p></div><div class="tile"><h3>Claude</h3><p>Revisión y mejora creativa de contenido.</p><p class="muted">Estado: <b>Pendiente de API</b></p></div><div class="tile"><h3>Google Flow</h3><p>Evaluar disponibilidad de integración oficial para generación audiovisual.</p><p class="muted">Estado: <b>Por verificar</b></p></div><div class="tile"><h3>ElevenLabs / Zvoice</h3><p>Servicios de voz y narración; confirmar proveedor y API de Zvoice.</p><p class="muted">Estado: <b>Pendiente de integración</b></p></div><div class="tile"><h3>CapCut / Eviolite</h3><p>Verificar opciones oficiales de integración y confirmar el nombre de Eviolite.</p><p class="muted">Estado: <b>Por verificar</b></p></div></div></div></section>
+<section class="section" id="ajustes"><div class="panel"><h2>Seguridad y ajustes</h2><div class="tile"><h3>Publicación manual</h3><p>La publicación automática permanece desactivada. Cada video deberá ser aprobado por el propietario.</p></div><div class="tile" style="margin-top:10px"><h3>Arquitectura futura</h3><p>Backend seguro, base de datos, almacenamiento privado, roles y separación de datos por usuario, respaldos y registros de errores.</p></div><div class="notice">Este prototipo guarda canales y proyectos únicamente en el almacenamiento local de este navegador. No es todavía una aplicación multiusuario ni un servicio de producción.</div></div></section>
+</div></div><footer>Fábrica de Videos IA · Base inicial de interfaz · No compartir claves ni contraseñas.</footer>
 </main>
-
 <script>
-function crear(){
-const canal=document.getElementById('canal').value;
-const tema=document.getElementById('tema').value.trim();
-const formato=document.getElementById('formato').value;
-const estilo=document.getElementById('estilo').value;
-if(!tema){alert('Escribí el tema del video');return;}
-const texto=`Proyecto de video
-Canal: ${canal}
-Tema: ${tema}
-Formato: ${formato}
-Estilo: ${estilo}
-Preparar investigación y guion.`;
-document.getElementById('resultado').innerHTML=
-'<h3>Proyecto preparado</h3><p>'+texto.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\n','<br>')+'</p>';
-}
+const read=(k)=>JSON.parse(localStorage.getItem('fvia_'+k)||'[]');
+const save=(k,v)=>localStorage.setItem('fvia_'+k,JSON.stringify(v));
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));const el=document.getElementById(id);if(el)el.classList.add('active');render()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function addChannel(){const name=document.getElementById('channelName').value.trim(),topic=document.getElementById('channelTopic').value.trim(),desc=document.getElementById('channelDesc').value.trim();if(!name||!topic){alert('Completá el nombre y la temática.');return}const a=read('channels');a.push({id:Date.now(),name,topic,desc});save('channels',a);['channelName','channelTopic','channelDesc'].forEach(id=>document.getElementById(id).value='');showTab('canales')}
+function removeChannel(id){if(!confirm('¿Eliminar este canal del almacenamiento local?'))return;save('channels',read('channels').filter(x=>x.id!==id));render()}
+function addProject(){const channelId=Number(document.getElementById('projectChannel').value),topic=document.getElementById('projectTopic').value.trim();if(!channelId||!topic){alert('Elegí un canal y escribí el tema.');return}const c=read('channels').find(x=>x.id===channelId);const a=read('projects');a.push({id:Date.now(),channel:c.name,topic,format:document.getElementById('projectFormat').value,style:document.getElementById('projectStyle').value,status:'Pendiente de producción'});save('projects',a);document.getElementById('projectTopic').value='';showTab('proyectos')}
+function render(){const channels=read('channels'),projects=read('projects');document.getElementById('countChannels').textContent=channels.length;document.getElementById('countProjects').textContent=projects.length;document.getElementById('countReview').textContent=projects.filter(p=>p.status==='Pendiente de aprobación').length;const cl=document.getElementById('channelList');cl.className=channels.length?'':'empty';cl.innerHTML=channels.length?channels.map(c=>`<div class="item"><div><strong>${esc(c.name)}</strong><small>${esc(c.topic)}${c.desc?' · '+esc(c.desc):''}</small></div><button class="danger" onclick="removeChannel(${c.id})">Eliminar</button></div>`).join(''):'Todavía no agregaste canales.';const pl=document.getElementById('projectList');pl.className=projects.length?'':'empty';pl.innerHTML=projects.length?projects.map(p=>`<div class="item"><div><strong>${esc(p.topic)}</strong><small>${esc(p.channel)} · ${esc(p.format)} · ${esc(p.style)} · ${esc(p.status)}</small></div></div>`).join(''):'Todavía no hay proyectos.';const sel=document.getElementById('projectChannel');const val=sel.value;sel.innerHTML='<option value="">Seleccioná un canal</option>'+channels.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');sel.value=val}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
 </script>
-</body>
-</html>
+</body></html>
