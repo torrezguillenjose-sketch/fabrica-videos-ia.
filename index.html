@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fábrica de Videos IA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:28px 18px;background:linear-gradient(120deg,#182b52,#542d80)}
+header h1{margin:0;font-size:27px}
+header p{color:#d4d9ef}
+main{max-width:950px;margin:auto;padding:20px}
+.card{background:#151d32;border:1px solid #293653;border-radius:15px;padding:18px;margin:15px 0}
+h2{font-size:19px;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tool{background:#202b45;padding:15px;border-radius:12px}
+.tool p{color:#b9c4dd;font-size:13px}
+a,button{display:inline-block;background:#7655e8;color:white;text-decoration:none;border:0;border-radius:8px;padding:11px 14px;font-weight:bold;cursor:pointer}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 14px;background:#0d1528;border:1px solid #3b4b6b;border-radius:8px;color:white}
+textarea{min-height:110px}
+.step{padding:12px;margin:8px 0;background:#202b45;border-radius:9px}
+.small{color:#aebbd5;font-size:13px}
+button:hover,a:hover{opacity:.85}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 FÁBRICA DE VIDEOS IA</h1>
+<p>Tu centro de producción y organización de videos.</p>
+</header>
+<main>
+
+<section class="card">
+<h2>🚀 Panel de producción</h2>
+<p>Organizá tus ideas, prepará guiones y coordiná tus herramientas.</p>
+<p class="small">Primera versión: trabajo manual asistido. Las conexiones automáticas se configurarán posteriormente.</p>
+</section>
+
+<section class="card">
+<h2>🧰 Nuestras herramientas</h2>
+<div class="grid">
+<div class="tool">
+<h3>ChatGPT</h3>
+<p>Investigación y creación de guiones.</p>
+<a href="https://chatgpt.com/" target="_blank">Abrir ChatGPT</a>
+</div>
+<div class="tool">
+<h3>Claude</h3>
+<p>Revisión y mejora de guiones.</p>
+<a href="https://claude.ai/" target="_blank">Abrir Claude</a>
+</div>
+<div class="tool">
+<h3>ElevenLabs</h3>
+<p>Generación de voces artificiales.</p>
+<a href="https://elevenlabs.io/" target="_blank">Abrir ElevenLabs</a>
+</div>
+<div class="tool">
+<h3>CapCut</h3>
+<p>Edición y montaje de videos.</p>
+<a href="https://www.capcut.com/" target="_blank">Abrir CapCut</a>
+</div>
+<div class="tool">
+<h3>Zvoice</h3>
+<p>Herramienta de voz pendiente de identificar.</p>
+</div>
+<div class="tool">
+<h3>YouTube Studio</h3>
+<p>Administración y publicación de canales.</p>
+<a href="https://studio.youtube.com/" target="_blank">Abrir YouTube</a>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>📝 Crear nuevo proyecto</h2>
+<label>Canal</label>
+<select id="canal">
+<option>Historia y misterios</option>
+<option>Dinero, riqueza y negocios</option>
+</select>
+<label>Tema del video</label>
+<input id="tema" placeholder="Escribí el tema de tu video">
+<label>Formato</label>
+<select id="formato">
+<option>Short</option>
+<option>Video largo</option>
+<option>Ambos formatos</option>
+</select>
+<label>Estilo</label>
+<select id="estilo">
+<option>Animado</option>
+<option>Documental</option>
+<option>Narrativo</option>
+</select>
+<button onclick="crear()">Preparar proyecto</button>
+<div id="resultado"></div>
+</section>
+
+<section class="card">
+<h2>⚙️ Nuestro proceso de producción</h2>
+<div class="step">1. ChatGPT: investigar y escribir el guion.</div>
+<div class="step">2. Claude: revisar y mejorar el guion.</div>
+<div class="step">3. ElevenLabs: preparar la narración.</div>
+<div class="step">4. CapCut: editar y montar el video.</div>
+<div class="step">5. Usuario: revisar y aprobar.</div>
+<div class="step">6. YouTube: publicar después de la aprobación.</div>
+</section>
+
+<section class="card">
+<h2>🔒 Control de publicación</h2>
+<p>Todos los videos requieren aprobación manual antes de publicarse.</p>
+<p class="small">No hay publicación automática ni conexiones API configuradas todavía.</p>
+</section>
+
+<footer class="small">Fábrica de Videos IA · Versión inicial 1.0</footer>
+</main>
+
+<script>
+function crear(){
+const canal=document.getElementById('canal').value;
+const tema=document.getElementById('tema').value.trim();
+const formato=document.getElementById('formato').value;
+const estilo=document.getElementById('estilo').value;
+if(!tema){alert('Escribí el tema del video');return;}
+const texto=`Proyecto de video
+Canal: ${canal}
+Tema: ${tema}
+Formato: ${formato}
+Estilo: ${estilo}
+Preparar investigación y guion.`;
+document.getElementById('resultado').innerHTML=
+'<h3>Proyecto preparado</h3><p>'+texto.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\n','<br>')+'</p>';
+}
+</script>
+</body>
+</html>
